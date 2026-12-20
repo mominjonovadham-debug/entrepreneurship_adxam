@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrepreneurship final quiz</title>
+<meta name="claude:search" content="A study quiz for an Entrepreneurship final exam covering branding, brand names, growth hacking, the product adoption curve and marketing trends. It mirrors an exam sheet: 25 two-answer multiple choice questions and 6 fill-in short answers, scored out of 100. Choose exam mode or practice mode with instant feedback and slide references. Styled like a printed exam paper with a lime frame, yellow highlighter and bracketed answer blanks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Exam-paper direction: lime slide frame, yellow highlighter, answers written inside ( brackets ). */
+:root{--paper:#FBFBF3;--panel:#FFFFFF;--ink:#15190F;--mute:#5B6150;--line:#D8DCC6;--lime:#A5C24A;--lime-d:#5C7512;--mark:#FFF000;--ok:#2F7A2B;--bad:#C2371F;
+--on-mark:#15190F;--tok:#DDF0D4;--tbad:#FADCD5;--fok:#EEF6E8;--fbad:#FBEDE9;--scrim:rgba(21,25,15,.55);
+--display:"Barlow Condensed","DIN Condensed","Arial Narrow",sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:light}
+/* Night: dark olive paper, light ink, same lime frame and yellow highlighter. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12150D;--panel:#1B2013;--ink:#ECEFE0;--mute:#A3AA92;--line:#343B27;--lime-d:#B9D86A;--ok:#86D676;--bad:#FF8F7A;--tok:#22381C;--tbad:#43201A;--fok:#1F2E19;--fbad:#3A1F1A;--scrim:rgba(0,0,0,.65);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12150D;--panel:#1B2013;--ink:#ECEFE0;--mute:#A3AA92;--line:#343B27;--lime-d:#B9D86A;--ok:#86D676;--bad:#FF8F7A;--tok:#22381C;--tbad:#43201A;--fok:#1F2E19;--fbad:#3A1F1A;--scrim:rgba(0,0,0,.65);color-scheme:dark}
+mark,.opt.sel,.slot b.on,.slot.sa input,.map button.done,.chip.mode,.filters button[aria-pressed="true"],.sheetgrid b,.salist b,.paper .id b,.specimen .slot b,.modes label:has(input:checked){color:var(--on-mark)}
+.fld input::placeholder{opacity:.7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0;border:8px solid var(--lime);pointer-events:none;z-index:60}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+mark{background:var(--mark);color:var(--on-mark);padding:0 .2em}
+.wrap{max-width:1040px;margin:0 auto;padding:30px 24px 72px}
+@media (max-width:560px){body::before{border-width:5px}.wrap{padding:22px 16px 56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.top .brand{font-size:19px;font-weight:700;white-space:nowrap}
+.top .brand i{font-style:normal;color:var(--lime-d)}
+.top .sub{color:var(--mute);font-size:15px;margin-left:10px}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{border:2px solid var(--ink);background:var(--panel);padding:2px 12px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.chip.mode{background:var(--mark)}
+.tbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:16px;cursor:pointer}
+.tbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tbtn:hover{background:var(--mark);color:var(--on-mark)}
+.chips{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:560px){.top .sub{display:none}.top .brand{font-size:16px}}
+</style>
+<header class="top">
+  <div><span class="brand"><i>(</i> Entrepreneurship <i>)</i></span><span class="sub">Final-term examination</span></div>
+  <div class="chips"><span class="chips" id="chips" hidden><span class="chip mode" id="modeChip"></span><span class="chip" id="clock" aria-label="Elapsed time">00:00</span></span><button type="button" class="chip tbtn" id="theme"></button></div>
+</header>
+
+<!-- HOME -->
+<style>
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;margin-bottom:34px}
+.eyebrow{font:600 17px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--lime-d);margin:0 0 6px}
+h1{font:800 clamp(38px,7.2vw,72px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 18px;overflow-wrap:anywhere}
+.lede{font-size:19px;max-width:34ch;margin:0}
+.specimen{background:var(--panel);border:2px solid var(--ink);padding:22px 24px;transform:rotate(1.6deg);box-shadow:8px 8px 0 var(--lime);position:relative}
+.specimen small{display:block;font:600 14px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.specimen p{font:500 clamp(24px,3.4vw,34px)/1.2 var(--display);margin:0 0 6px}
+.specimen .opts{display:flex;gap:28px;font:500 clamp(20px,2.6vw,26px) var(--display);padding-left:6px}
+.specimen .slot b{background:var(--mark);padding:0 .35em}
+.rows{display:grid;gap:10px;margin:0 0 30px;font:500 clamp(21px,3vw,30px)/1.15 var(--display);text-transform:uppercase}
+.rows u{text-decoration-thickness:2px;text-underline-offset:5px}
+.rows span{color:var(--mute);font-weight:500}
+.sheet{background:var(--panel);border:2px solid var(--ink);padding:26px 28px 30px;max-width:760px}
+.sheet h2{font:700 25px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 20px;text-align:center}
+.sheet .cut{border:0;border-top:2px dashed var(--ink);margin:24px 0}
+.idrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px 26px}
+.fld{display:flex;align-items:baseline;gap:8px;font:700 22px var(--display);text-transform:uppercase}
+.fld label{white-space:nowrap}
+.fld .br{font-weight:500;font-size:30px;color:var(--mute)}
+.fld input{flex:1;min-width:0;width:100%;border:0;border-bottom:2px dotted var(--ink);background:transparent;padding:2px 4px;font:600 22px var(--display);letter-spacing:.03em;border-radius:0}
+.fld input::placeholder{color:#9AA088;font-weight:500}
+.hint{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lg{font:700 16px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--lime-d);padding:0;margin:0 0 8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modes label{display:block;border:2px solid var(--ink);padding:14px 16px;cursor:pointer;background:var(--paper);transition:transform .15s}
+.modes label:hover{transform:translateY(-2px)}
+.modes input{position:absolute;opacity:0;pointer-events:none}
+.modes b{display:block;font:700 22px var(--display);text-transform:uppercase;letter-spacing:.04em}
+.modes span{font-size:15px;color:var(--mute);display:block;line-height:1.4}
+.modes label:has(input:checked){background:var(--mark)}
+.modes label:has(input:checked) span{color:var(--on-mark)}
+.modes label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.go{margin-top:22px;display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border:0;padding:12px 26px;font:700 24px var(--display);text-transform:uppercase;letter-spacing:.08em;transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
+.meta{margin:18px 0 0;font-size:14px;color:var(--mute)}
+.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.rise:nth-child(2){animation-delay:.08s}.rise:nth-child(3){animation-delay:.16s}.rise:nth-child(4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:1000px){.hero{grid-template-columns:1fr;gap:28px}h1{font-size:clamp(38px,11vw,88px)}.specimen{transform:none;max-width:420px}}
+@media (max-width:560px){.idrow,.modes{grid-template-columns:minmax(0,1fr)}.sheet{padding:20px 16px 24px}}
+</style>
+<main id="home">
+  <section class="hero rise">
+    <div>
+      <p class="eyebrow">Summary for final exam · 2026 Dec</p>
+      <h1>Entrepreneurship</h1>
+      <p class="lede">Built from the <mark>33 summary slides</mark>: 67 exam questions plus 33 extra for practice. Pick a mode and start.</p>
+    </div>
+    <div class="specimen" aria-hidden="true">
+      <small>Sample question</small>
+      <p>1. Brands are essentially <span class="slot">( <b>2</b> )</span></p>
+      <div class="opts"><span>1) tangible</span><span>2) intangible</span></div>
+    </div>
+  </section>
+
+  <div class="rows rise">
+    <div><mark>1–25</mark> <u>Multiple choice among 2 answers</u> <span>(3×25 = 75 points)</span></div>
+    <div><mark>26–31</mark> <u>Short answers</u> <span>(4×5, 5×1 = 25 points)</span></div>
+  </div>
+
+  <form class="sheet rise" id="startForm" autocomplete="off">
+    <h2>Final-term examination “Entrepreneurship”</h2>
+    <div class="idrow">
+      <div class="fld"><label for="sid">ID</label><span class="br">(</span><input id="sid" inputmode="numeric" maxlength="14" placeholder="202612345"><span class="br">)</span></div>
+      <div class="fld"><label for="sname">Name</label><span class="br">(</span><input id="sname" maxlength="40" placeholder="SURNAME NAME" style="text-transform:uppercase"><span class="br">)</span></div>
+    </div>
+    <p class="hint">Optional. Your name appears on the answer sheet in capital letters / print form.</p>
+    <hr class="cut">
+    <fieldset style="border:0;padding:0;margin:0 0 14px">
+      <legend class="lg">Questions</legend>
+      <div class="modes">
+        <label><input type="radio" name="scope" value="sheet" checked><b>Exam sheet</b><span>25 choice + 6 short, drawn at random from the 67 exam questions. 100 points.</span></label>
+        <label><input type="radio" name="scope" value="bank"><b>Full bank · 100</b><span>All 67 exam questions plus 33 extra practice questions.</span></label>
+      </div>
+    </fieldset>
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend class="lg">Mode</legend>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="exam" checked><b>Exam mode</b><span>No feedback while you answer. Score, answer sheet and review at the end.</span></label>
+        <label><input type="radio" name="mode" value="practice"><b>Practice mode</b><span>Check each answer right away, with the slide to revisit.</span></label>
+      </div>
+    </fieldset>
+    <button class="go" type="submit" id="startBtn">Start <span aria-hidden="true">→</span></button>
+    <p class="meta">Keys: <b>1</b> / <b>2</b> choose an answer, <b>←</b> <b>→</b> move between questions.</p>
+  </form>
+</main>
+
+<!-- QUIZ -->
+<style>
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;align-items:start}
+.bar{height:10px;background:var(--line);margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--lime-d);transition:width .3s}
+.barl{display:flex;justify-content:space-between;font:600 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.card{background:var(--panel);border:2px solid var(--ink);padding:26px 28px 28px;position:relative;animation:rise .35s both}
+.part{font:600 15px var(--display);letter-spacing:.1em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:12px}
+.part mark{font-weight:700}
+.part em{font-style:normal;color:var(--mute)}
+.qno{font:800 76px/.85 var(--display);color:transparent;-webkit-text-stroke:2px var(--ink);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.qtext{font:500 clamp(25px,3.6vw,34px)/1.22 var(--display);margin:0 0 24px;text-wrap:pretty}
+.slot{white-space:nowrap;color:var(--mute)}
+.slot b{display:inline-block;min-width:1.6em;text-align:center;color:var(--ink)}
+.slot b.on{background:var(--mark)}
+.slot.sa input{border:0;border-bottom:3px solid var(--ink);background:var(--mark);font:700 inherit;font-family:var(--display);color:var(--on-mark);width:min(15ch,46vw);padding:0 .25em;border-radius:0;vertical-align:baseline}
+.slot.sa input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opts2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{display:flex;gap:14px;align-items:baseline;text-align:left;background:var(--paper);border:2px solid var(--ink);padding:16px 18px;transition:transform .12s,box-shadow .12s,background .12s;font-size:18px;line-height:1.35}
+.opt .n{font:800 34px/1 var(--display)}
+.opt:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--lime)}
+.opt.sel{background:var(--mark)}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--tok);border-color:var(--ok)}
+.opt.wrong{background:var(--tbad);border-color:var(--bad)}
+.opt .tag{margin-left:auto;font:700 14px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.opt.right .tag{color:var(--ok)}.opt.wrong .tag{color:var(--bad)}
+.note{font-size:15px;color:var(--mute);margin:0}
+.fb{margin-top:20px;padding:14px 16px;border-left:6px solid var(--ok);background:var(--fok)}
+.fb.bad{border-color:var(--bad);background:var(--fbad)}
+.fb strong{font:700 20px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.fb p{margin:4px 0 8px}
+.ref{display:inline-block;border:2px solid var(--ink);background:var(--panel);font:600 14px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:0 10px}
+.check{margin-top:4px;background:var(--ink);color:var(--paper);border:0;padding:8px 20px;font:700 20px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.btn{background:var(--panel);border:2px solid var(--ink);padding:8px 22px;font:700 20px var(--display);letter-spacing:.08em;text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+.btn:hover:not([disabled]){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--lime)}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.side{position:sticky;top:20px;background:var(--panel);border:2px solid var(--ink);padding:18px;max-height:calc(100vh - 40px);overflow:auto}
+.side h3{font:700 18px var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 4px}
+.side h3 + .gl{font-size:13px;color:var(--mute);margin:0 0 8px}
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+.map button{aspect-ratio:1;border:2px solid var(--ink);background:var(--paper);font:700 16px var(--display);padding:0;font-variant-numeric:tabular-nums}
+.map button.done{background:var(--mark)}
+.map button.right{background:var(--tok);border-color:var(--ok);color:var(--ok)}
+.map button.wrong{background:var(--tbad);border-color:var(--bad);color:var(--bad)}
+.map button[aria-current="step"]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin:0 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:5px;vertical-align:-1px;background:var(--paper)}
+.legend i.d{background:var(--mark)}
+.finish{width:100%;background:var(--ink);color:var(--paper);border:0;padding:10px;font:700 21px var(--display);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:860px){.qgrid{grid-template-columns:1fr}.side{position:static}.map{grid-template-columns:repeat(10,1fr)}}
+@media (max-width:560px){.card{padding:20px 16px 22px}.opts2{grid-template-columns:1fr}.qno{font-size:60px}.map{grid-template-columns:repeat(7,1fr)}}
+</style>
+<main id="quiz" hidden>
+  <div class="qgrid">
+    <section aria-live="polite">
+      <div class="bar" role="progressbar" aria-label="Answered" aria-valuemin="0" aria-valuemax="31" id="barA"><i id="barI"></i></div>
+      <div class="barl"><span id="barT"></span><span id="barR"></span></div>
+      <div id="qmount"></div>
+    </section>
+    <aside class="side" aria-label="Question map">
+      <h3>Questions</h3>
+      <p class="gl" id="mapSub"></p>
+      <div class="map" id="map"></div>
+      <p class="legend" id="legend"></p>
+      <button class="finish" id="finishBtn" type="button">Submit</button>
+    </aside>
+  </div>
+</main>
+
+<!-- RESULT -->
+<style>
+.rs-hero{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;margin-bottom:30px}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--lime-d);stroke-linecap:butt;stroke-dasharray:339.3;stroke-dashoffset:var(--off);animation:ring 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ring{from{stroke-dashoffset:339.3}}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 62px/.9 var(--display)}
+.ring .num small{display:block;font:600 17px var(--display);letter-spacing:.1em;color:var(--mute);margin-top:6px}
+.rs-hero h2{font:800 clamp(38px,6vw,64px)/.95 var(--display);text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
+.rs-hero p{margin:0 0 14px;max-width:46ch}
+.parts{display:grid;gap:8px;max-width:440px}
+.parts div{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;font:600 16px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.parts .t{height:12px;background:var(--line)}.parts .t i{display:block;height:100%;background:var(--ink)}
+.parts b{font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.sec{font:700 28px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec u{text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--lime)}
+.sec small{font:500 15px var(--body);color:var(--mute);text-transform:none;letter-spacing:0}
+.paper{background:var(--panel);border:2px solid var(--ink);padding:24px 26px;margin-bottom:34px}
+.paper .head{text-align:center;font:700 22px var(--display);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px}
+.paper .id{display:flex;flex-wrap:wrap;gap:6px 30px;font:700 22px var(--display);text-transform:uppercase;margin-bottom:6px}
+.paper .id b{background:var(--mark);padding:0 .4em}
+.paper hr{border:0;border-top:2px dashed var(--ink);margin:16px 0}
+.sheetgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px 18px;font:500 22px var(--display)}
+.sheetgrid li{display:flex;gap:6px;align-items:baseline;border-bottom:1px dotted var(--line)}
+.sheetgrid .q{color:var(--mute);min-width:1.6em}
+.sheetgrid b{background:var(--mark);padding:0 .3em;min-width:1.4em;text-align:center}
+.sheetgrid .no b{background:transparent;color:var(--mute)}
+.sheetgrid .ok::after{content:"✓";color:var(--ok);margin-left:auto;font:700 16px var(--body)}
+.sheetgrid .bad::after{content:"✗";color:var(--bad);margin-left:auto;font:700 16px var(--body)}
+.salist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font:500 22px var(--display)}
+.salist li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.salist b{background:var(--mark);padding:0 .4em}
+.salist b.no{background:transparent;color:var(--mute)}
+.salist em{font:400 15px var(--body);font-style:normal}
+.salist .ok{color:var(--ok)}.salist .bad{color:var(--bad)}
+.revisit{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 34px}
+.filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filters button{border:2px solid var(--ink);background:var(--panel);padding:2px 16px;font:700 17px var(--display);letter-spacing:.08em;text-transform:uppercase}
+.filters button[aria-pressed="true"]{background:var(--mark)}
+.rv{border:2px solid var(--ink);background:var(--panel);margin-bottom:10px}
+.rv summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:12px 16px}
+.rv summary::-webkit-details-marker{display:none}
+.rv .no{font:800 26px var(--display);min-width:2em}
+.rv .st{font:700 14px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:0 8px;border:2px solid;white-space:nowrap}
+.rv .st.ok{color:var(--ok)}.rv .st.bad{color:var(--bad)}.rv .st.skip{color:var(--mute)}
+.rv .qt{flex:1;min-width:0}
+.rv .body{padding:0 16px 16px 16px;border-top:2px dashed var(--line);margin-top:0;padding-top:12px}
+.rv dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0 0 10px}
+.rv dt{font:700 15px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rv dd{margin:0}
+@media (max-width:640px){.rs-hero{grid-template-columns:1fr;justify-items:start}.rv summary{flex-wrap:wrap}.rv dl{grid-template-columns:1fr}}
+</style>
+<main id="result" hidden>
+  <section class="rs-hero">
+    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="ringFg" cx="60" cy="60" r="54"/></svg><div class="num"><span id="scoreN">0</span><small id="scoreM">/ 100</small></div></div>
+    <div>
+      <h2 id="verdict"></h2>
+      <p id="verdictP"></p>
+      <div class="parts" id="parts"></div>
+    </div>
+  </section>
+  <div class="acts">
+    <button class="btn solid" id="again" type="button">Retake</button>
+    <button class="btn" id="missed" type="button" hidden>Practice missed</button>
+    <button class="btn" id="copy" type="button">Copy answer sheet</button>
+    <button class="btn" id="homeBtn" type="button">Home</button>
+  </div>
+  <h2 class="sec"><u>Answer sheet</u></h2>
+  <section class="paper" id="paper" aria-label="Answer sheet"></section>
+  <div id="revisitWrap"></div>
+  <h2 class="sec"><u>Review</u><small id="revCount"></small></h2>
+  <div class="filters" id="filters"></div>
+  <div id="review"></div>
+</main>
+
+<!-- confirm -->
+<style>
+.modal{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:20px;z-index:80}
+.modal .panel{background:var(--panel);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--lime);padding:24px;max-width:420px;width:100%}
+.modal h3{font:800 32px/1 var(--display);text-transform:uppercase;margin:0 0 8px}
+.modal p{margin:0 0 18px}
+.modal .row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="panel"><h3 id="mT">Submit answers?</h3><p id="mP"></p>
+    <div class="row"><button class="btn solid" id="mYes" type="button">Submit</button><button class="btn" id="mNo" type="button">Keep working</button></div></div>
+</div>
+
+</div>
+
+<script>
+/* ---------- Question bank (n = exam number, s = slide in the summary deck) ---------- */
+var BANK=[
+{n:1,t:'mc',pts:3,s:3,q:'Brands are essentially {}.',o:['tangible','intangible'],a:2,why:'Brands are intangible, yet they are very valuable business assets: how a customer feels about a business shapes buying behavior and the bottom line.'},
+{n:2,t:'mc',pts:3,s:2,q:'A brand is the sum of how a product or business is {} by those who experience it.',o:['perceived','designed'],a:1,why:'A brand is the sum of how a product or business is perceived by customers, investors, employees, the media and others. Branding is the process of shaping those perceptions.'},
+{n:3,t:'mc',pts:3,s:4,q:'In the Top 10 Global Brands by Brand Value in 2025, the number one brand is {}.',o:['Microsoft','Apple'],a:2,why:'Apple ranks first at US$470.9 billion, ahead of Microsoft (388.5), Amazon (319.9) and Google (317.1).'},
+{n:4,t:'mc',pts:3,s:26,q:'AI lets companies run chatbots and send {} emails while recommending suitable products.',o:['personalized','identical'],a:1,why:'AI-powered personalized campaigns: the system observes user activity and produces specific marketing initiatives.'},
+{n:5,t:'mc',pts:3,s:5,q:'In the Starbucks case study, the brand best demonstrates the {} personality dimension.',o:['competence','excitement'],a:1,why:'Case Study 3: Starbucks, Brand Personality: Competence.'},
+{n:6,t:'mc',pts:3,s:6,q:'Gucci is an example of a {} brand name.',o:['founder','invented'],a:1,why:'The 9 types of brand names: Gucci is a founder name, Kodak is invented, Amazon is metaphorical, IBM is an acronym.'},
+{n:7,t:'mc',pts:3,s:6,q:'Amazon is an example of a {} brand name.',o:['descriptive','metaphorical'],a:2,why:'Amazon is a metaphorical brand name. Whole Foods is descriptive and Canada Dry is geographical.'},
+{n:8,t:'mc',pts:3,s:30,q:'The visual trend of packaging in 2026 is AI-assisted creation and {}.',o:['brand-consistent aesthetics','random aesthetics'],a:1,why:'Packaging trend for 2026: AI-assisted creation and brand-consistent aesthetics.'},
+{n:9,t:'mc',pts:3,s:7,q:'{} brand names explicitly describe the product, service or purpose of a company.',o:['Evocative','Descriptive'],a:2,why:'Descriptive names say what the company does. Evocative names rely on suggestive metaphors, imagery and associations instead of literal descriptions.'},
+{n:10,t:'mc',pts:3,s:8,q:'Brand storytelling is a series of plot points that builds {} between a brand and its target audience.',o:['an emotional connection','a legal contract'],a:1,why:'Brand storytelling builds an emotional connection. A brand story summarizes the company’s history, mission, purpose and values in a narrative structure.'},
+{n:11,t:'mc',pts:3,s:9,q:'Effective brand architecture is {}.',o:['mostly accidental','highly intentional'],a:2,why:'Brand architecture is a coordinated system of names, colors, symbols and visual language. Effective architecture is highly intentional and founded on research into customer experience.'},
+{n:12,t:'mc',pts:3,s:10,q:'{} brand architecture comprises a single master brand and multiple sub-brands.',o:['Monolithic','Endorsed'],a:1,why:'Monolithic architecture: one master brand with multiple sub-brands.'},
+{n:13,t:'mc',pts:3,s:10,q:'In {} architecture, the parent brand can sometimes be hidden.',o:['monolithic','endorsed'],a:2,why:'Endorsed architectures use a parent brand that can sometimes be hidden. That is the difference to monolithic branding.'},
+{n:14,t:'mc',pts:3,s:11,q:'Brand archetypes are inspired by {}.',o:['timeless characters such as the hero and the sage','this year’s social media influencers'],a:1,why:'Archetypes are timeless characters like the hero, the innocent, the adventurer and the sage, each with intrinsic meaning and its own narrative.'},
+{n:15,t:'mc',pts:3,s:12,q:'The brand promise “Simple, easy enjoyment” belongs to {}.',o:['McDonald’s','Coca-Cola'],a:1,why:'McDonald’s: “Simple, easy enjoyment.” Coca-Cola promises to refresh the world; Google promises to organize the world’s information.'},
+{n:16,t:'mc',pts:3,s:13,q:'Brand positioning defines a brand’s distinct place within the {} landscape and in customers’ minds.',o:['competitive','geographical'],a:1,why:'Any brand framework starts with positioning: you define the brand’s distinct location in the competitive landscape and the place it occupies in customers’ minds.'},
+{n:17,t:'mc',pts:3,s:14,q:'Brand personality is how your brand would look and sound if it were {}.',o:['a place','a person'],a:2,why:'Each brand has a unique collection of characteristics and behaviors that make it relatable and identifiable, like a person.'},
+{n:18,t:'mc',pts:3,s:15,q:'Paul Rand: “A logo doesn’t sell (directly), it {}.”',o:['persuades','identifies'],a:2,why:'Paul Rand, the father of graphic design: a logo identifies. It is like the soul of your company.'},
+{n:19,t:'mc',pts:3,s:16,q:'Growth hacking aims to acquire as many users as possible while spending {}.',o:['as little as possible','whatever it takes'],a:1,why:'Growth hacking suits early-stage startups that need massive growth in a short time on small budgets.'},
+{n:20,t:'mc',pts:3,s:18,q:'A product life cycle has {} stages.',o:['5','4'],a:2,why:'Four stages: Introduction, Growth, Maturity and Decline (baby, adolescence, middle age, oldies).'},
+{n:21,t:'mc',pts:3,s:21,q:'Generation Z was born in the years {}.',o:['1981–1994','1995–2012'],a:2,why:'Generation Z (born 1995–2012) is the most diverse and the most tech-savvy generation, with large spending power.'},
+{n:22,t:'mc',pts:3,s:20,q:'To cross the Chasm, a company must shift from selling a vision to selling {}.',o:['a complete, reliable solution','a bigger discount'],a:1,why:'Early adopters love the breakthrough story. The early majority asks: does it work, is it reliable, is there support, who else uses it?'},
+{n:23,t:'mc',pts:3,s:27,q:'Integrated Marketing Communications aims to {}.',o:['run each channel independently','coordinate all channels into one program'],a:2,why:'IMC coordinates and integrates all marketing communication tools and sources within a company into one program that maximizes impact on consumers.'},
+{n:24,t:'mc',pts:3,s:29,q:'The decompression zone at a store entrance helps customers {}.',o:['transition from the outside world to a shopping mindset','find the checkout quickly'],a:1,why:'Shoppers need a few seconds to adapt to the store environment after entering.'},
+{n:25,t:'mc',pts:3,s:33,q:'In the 2026 email marketing benchmarks, the average open rate is {}.',o:['2–4%','30–45%'],a:2,why:'Open rate 30–45%. Click-through rate is 2–4%, conversion rate 1.9–2.3%, and ROI is $36–$50 for every $1 spent.'},
+{n:26,t:'mc',pts:3,s:12,q:'The brand promise “to refresh the world in mind, body, and spirit” belongs to {}.',o:['Google','Coca-Cola'],a:2,why:'Coca-Cola’s promise is to refresh the world in mind, body and spirit and to inspire moments of optimism.'},
+{n:27,t:'mc',pts:3,s:12,q:'“Organize the world’s information and make it universally accessible and useful” is the brand promise of {}.',o:['Google','McDonald’s'],a:1,why:'Google’s brand promise. McDonald’s promises “Simple, easy enjoyment.”'},
+{n:28,t:'mc',pts:3,s:16,q:'In growth hacking, the word “hack” means {}.',o:['a shortcut, clever trick or creative solution','an illegal break-in'],a:1,why:'The word hack does not mean an illegal break-in. It means a shortcut, clever trick or creative solution that achieves faster results.'},
+{n:29,t:'mc',pts:3,s:19,q:'On the product adoption curve, the pragmatists are the {}.',o:['Early Majority','Late Majority'],a:1,why:'Pragmatists sit at the peak of the curve, the Early Majority. Conservatives are the Late Majority; visionaries are the Early Adopters.'},
+{n:30,t:'mc',pts:3,s:22,q:'Across all generations, consumers look for {} from brands.',o:['flashy advertising','honesty and integrity'],a:2,why:'Honesty and integrity. Straightforward messaging builds a stronger relationship with the market, and each generation prefers personalized communication.'},
+{n:31,t:'mc',pts:3,s:23,q:'A common trait of truly innovative campaigns is a simple, strong {}.',o:['core idea','media budget'],a:1,why:'Other patterns: cultural timing that feels natural, audience involvement, smart use of format and an emotional hook.'},
+{n:32,t:'mc',pts:3,s:24,q:'Which is one of the key trends behind today’s most innovative marketing campaigns?',o:['nostalgia marketing with a modern twist','mass cold-calling'],a:1,why:'Key trends: AI-powered creativity, experiential stunts, purpose-driven branding, community participation and nostalgia marketing with a modern twist.'},
+{n:33,t:'mc',pts:3,s:31,q:'Consistent messaging across multiple channels improves purchase intent by {}.',o:['90%','68%'],a:1,why:'Purchase intent improves by 90% and brand perception by 68% when consumers see consistent messaging across multiple channels.'},
+{n:34,t:'mc',pts:3,s:32,q:'For posters, use {} spacing between elements to increase visual impact.',o:['minimal','exaggerated'],a:2,why:'Use plenty of space. Extra spacing dramatically increases visual impact and readability at a distance.'},
+{n:35,t:'mc',pts:3,s:28,q:'The main reason startups fail is {}.',o:['lack of funding','no market need'],a:2,why:'No market need accounts for 42% of startup failures, which is why product-market fit matters.'},
+{n:36,t:'sa',pts:4,s:2,q:'{} is the process of shaping how people perceive a brand.',acc:['branding'],show:'Branding',why:'Branding is the process of shaping these perceptions.'},
+{n:37,t:'sa',pts:4,s:17,q:'Growth hacking mindset: SPEED is more important than {}.',acc:['perfection'],show:'perfection',why:'Speed over perfection, data-driven decisions over insights, always improving over the status quo.'},
+{n:38,t:'sa',pts:4,s:20,q:'The {} is the significant gap between early adopters and the early majority.',acc:['chasm','the chasm'],show:'Chasm',why:'The Chasm sits between the Early Adopters and the Early Majority on the product adoption curve.'},
+{n:39,t:'sa',pts:4,s:0,q:'{} is a form of digital marketing that uses social networks to reach customers.',acc:['social media marketing','social network marketing','social networks marketing','social media'],show:'Social media marketing',why:'This question is on your exam sheet (sample), not in the slides.'},
+{n:40,t:'sa',pts:4,s:25,q:'Innovation = Creativity + Relevance + {}.',acc:['execution'],show:'Execution',why:'Conclusion slide: innovation is about doing the right unexpected thing, not the loudest thing.'},
+{n:41,t:'sa',pts:5,s:28,q:'{} is the strong alignment between a product’s value proposition and the underserved needs of target customers.',acc:['product market fit','pmf'],show:'Product-Market Fit',why:'Startups mostly fail because there is no market need (42%).'},
+{n:42,t:'sa',pts:4,s:2,q:'{} is the sum of how a product or business is perceived by those who experience it.',acc:['brand', 'a brand'],show:'Brand',why:'A brand is the sum of how people perceive a product or business, including customers, investors, employees and the media.'},
+{n:43,t:'sa',pts:4,s:5,q:'In the Starbucks case study, the brand personality dimension is {}.',acc:['competence', 'competent'],show:'Competence',why:'Case Study 3: Starbucks, Brand Personality: Competence.'},
+{n:44,t:'sa',pts:4,s:6,q:'Kodak is an {} brand name.',acc:['invented'],show:'Invented',why:'Kodak is the invented type among the 9 types of brand names.'},
+{n:45,t:'sa',pts:4,s:6,q:'IBM is an {} brand name.',acc:['acronym'],show:'Acronym',why:'IBM is the acronym type.'},
+{n:46,t:'sa',pts:4,s:6,q:'Canada Dry is a {} brand name.',acc:['geographical'],show:'Geographical',why:'Canada Dry is the geographical type.'},
+{n:47,t:'sa',pts:4,s:6,q:'Nike is an {} brand name.',acc:['evocative'],show:'Evocative',why:'Nike is the evocative type: suggestive imagery rather than literal description.'},
+{n:48,t:'sa',pts:4,s:6,q:'Facebook is a {} brand name.',acc:['compound word', 'compound', 'compound name'],show:'Compound word',why:'Facebook is the compound word type. Dunkin’ Donuts is lexical.'},
+{n:49,t:'sa',pts:4,s:8,q:'Brand {} is the process of creating a series of plot points to build an emotional connection with the target audience.',acc:['storytelling', 'brand storytelling'],show:'Storytelling',why:'Brand storytelling builds an emotional connection between a brand and its target audience.'},
+{n:50,t:'sa',pts:4,s:10,q:'{} brand architecture comprises a single master brand and multiple sub-brands.',acc:['monolithic'],show:'Monolithic',why:'Monolithic architecture: one master brand, multiple sub-brands.'},
+{n:51,t:'sa',pts:4,s:10,q:'{} architectures use a parent brand that can sometimes be hidden.',acc:['endorsed'],show:'Endorsed',why:'Endorsed architectures comprise parent brands with varying relationships to the divisions they preside over.'},
+{n:52,t:'sa',pts:4,s:11,q:'Brand {} are inspired by timeless characters like the hero, the innocent, the adventurer and the sage.',acc:['archetypes', 'archetype'],show:'Archetypes',why:'Each archetype carries intrinsic meaning and a narrative all its own.'},
+{n:53,t:'sa',pts:4,s:12,q:'Coca-Cola’s brand promise: “to {} the world in mind, body, and spirit.”',acc:['refresh'],show:'refresh',why:'Coca-Cola’s brand promise.'},
+{n:54,t:'sa',pts:4,s:12,q:'McDonald’s brand promise: “Simple, easy {}.”',acc:['enjoyment'],show:'enjoyment',why:'McDonald’s brand promise.'},
+{n:55,t:'sa',pts:4,s:12,q:'Google’s brand promise: “Organize the world’s {} and make it universally accessible and useful.”',acc:['information'],show:'information',why:'Google’s brand promise.'},
+{n:56,t:'sa',pts:4,s:13,q:'Brand {} defines a brand’s distinct location within the competitive landscape.',acc:['positioning', 'brand positioning'],show:'Positioning',why:'Any brand framework starts with positioning: your place in the competitive landscape and in customers’ minds.'},
+{n:57,t:'sa',pts:4,s:14,q:'Brand {} is how your brand would look and sound if it were a person.',acc:['personality', 'brand personality'],show:'Personality',why:'Brand personality: a unique collection of characteristics and behaviors that make a brand relatable.'},
+{n:58,t:'sa',pts:4,s:15,q:'Paul Rand: “A logo doesn’t sell (directly), it {}.”',acc:['identifies', 'identify'],show:'identifies',why:'A good logo infuses the spirit of your brand throughout all visual elements and channels.'},
+{n:59,t:'sa',pts:4,s:16,q:'{} is an umbrella term for strategies focused solely on growth, often used by early-stage startups.',acc:['growth hacking', 'growth hack'],show:'Growth hacking',why:'The goal is to acquire as many users as possible while spending as little as possible.'},
+{n:60,t:'sa',pts:4,s:18,q:'The four stages of a product life cycle are Introduction, Growth, Maturity and {}.',acc:['decline'],show:'Decline',why:'Baby, adolescence, middle age, oldies.'},
+{n:61,t:'sa',pts:4,s:20,q:'Crossing the Chasm means shifting from selling a vision to selling a complete, reliable {}.',acc:['solution'],show:'Solution',why:'Early adopters buy the vision; the early majority needs a complete, reliable solution.'},
+{n:62,t:'sa',pts:4,s:29,q:'The {} zone helps customers transition from the outside world to a shopping mindset.',acc:['decompression'],show:'Decompression',why:'The decompression zone is the store entrance; shoppers need a few seconds to adapt.'},
+{n:63,t:'sa',pts:4,s:28,q:'The main reason startups fail is no {} need (42%).',acc:['market'],show:'Market',why:'No market need is the top reason startups fail.'},
+{n:64,t:'sa',pts:4,s:33,q:'In the 2026 email marketing benchmarks, the average open rate is 30–{}%.',acc:['45', '45 percent'],show:'45',why:'Open rate 30–45%; click-through rate 2–4%.'},
+{n:65,t:'sa',pts:4,s:25,q:'Innovation = Creativity + {} + Execution.',acc:['relevance'],show:'Relevance',why:'Conclusion slide formula.'},
+{n:66,t:'sa',pts:4,s:27,q:'Integrated {} Communications (IMC) coordinates all marketing communication tools into one program.',acc:['marketing'],show:'Marketing',why:'IMC coordinates and integrates all marketing communication tools and sources within a company.'},
+{n:67,t:'sa',pts:4,s:21,q:'Generation Z was born between 1995 and {}.',acc:['2012'],show:'2012',why:'Generation Z, years born 1995–2012.'},
+/* extra practice questions (x:1) */
+{n:68,t:'mc',x:1,pts:3,s:2,q:'Branding is {}.',o:['the process of shaping perceptions', 'only the design of a logo'],a:1,why:'Branding is the process of shaping how a product or business is perceived.'},
+{n:69,t:'mc',x:1,pts:3,s:4,q:'Which brand ranks #2 in the 2025 brand value table?',o:['Microsoft', 'Amazon'],a:1,why:'Microsoft ranks second (US$388.5 billion). Amazon is third.'},
+{n:70,t:'mc',x:1,pts:3,s:4,q:'Which ranks higher in 2025: Samsung or Toyota?',o:['Toyota', 'Samsung'],a:2,why:'Samsung is #5 (90.5) and Toyota is #6 (74.2).'},
+{n:71,t:'mc',x:1,pts:3,s:4,q:'Which ranks higher in 2025: Instagram or McDonald’s?',o:['McDonald’s', 'Instagram'],a:2,why:'Instagram is #8 (57.3) and McDonald’s is #9 (53.0).'},
+{n:72,t:'mc',x:1,pts:3,s:6,q:'Kodak is an example of an {} brand name.',o:['invented', 'founder'],a:1,why:'Kodak is the invented type.'},
+{n:73,t:'mc',x:1,pts:3,s:6,q:'Nike is an example of an {} brand name.',o:['evocative', 'descriptive'],a:1,why:'Nike is evocative: it suggests rather than describes.'},
+{n:74,t:'mc',x:1,pts:3,s:6,q:'Facebook is an example of a {} brand name.',o:['geographical', 'compound word'],a:2,why:'Facebook is a compound word. Canada Dry is geographical.'},
+{n:75,t:'mc',x:1,pts:3,s:6,q:'Whole Foods is an example of a {} brand name.',o:['descriptive', 'acronym'],a:1,why:'Whole Foods describes what the company sells.'},
+{n:76,t:'mc',x:1,pts:3,s:7,q:'Evocative brand names rely on {}.',o:['literal descriptions', 'suggestive metaphors and imagery'],a:2,why:'Evocative names use suggestive metaphors, imagery and associations rather than literal descriptions.'},
+{n:77,t:'mc',x:1,pts:3,s:8,q:'A brand story is a summary of your company’s {}.',o:['history, mission, purpose and values', 'price list and discounts'],a:1,why:'A brand story summarizes history, mission, purpose and values with a narrative structure.'},
+{n:78,t:'mc',x:1,pts:3,s:6,q:'Dunkin’ Donuts is an example of a {} brand name.',o:['lexical', 'founder'],a:1,why:'Dunkin’ Donuts is the lexical type.'},
+{n:79,t:'mc',x:1,pts:3,s:15,q:'A good logo should infuse the spirit of your brand throughout {}.',o:['all visual elements and marketing channels', 'legal documents only'],a:1,why:'Your logo is like the soul of your company.'},
+{n:80,t:'mc',x:1,pts:3,s:17,q:'A growth hacking mindset makes {} decisions.',o:['data-driven', 'gut-feeling'],a:1,why:'Make data-driven decisions rather than relying on insights alone.'},
+{n:81,t:'mc',x:1,pts:3,s:17,q:'Growth hackers prefer always improving over the {}.',o:['status quo', 'competition'],a:1,why:'Always be improving over keeping the status quo.'},
+{n:82,t:'mc',x:1,pts:3,s:19,q:'On the product adoption curve, the skeptics are the {}.',o:['Innovators', 'Laggards'],a:2,why:'Skeptics are the Laggards. Tech enthusiasts are the Innovators.'},
+{n:83,t:'mc',x:1,pts:3,s:21,q:'Generation Z is known for being global, progressive, entrepreneurial and somewhat {}.',o:['more patient', 'less focused'],a:2,why:'Gen Z: global, progressive, entrepreneurial and somewhat less focused.'},
+{n:84,t:'mc',x:1,pts:3,s:25,q:'Innovation in marketing is about doing the right {} thing.',o:['unexpected', 'loudest'],a:1,why:'Not the loudest thing in the room, but the right unexpected thing that fits the brand and the moment.'},
+{n:85,t:'mc',x:1,pts:3,s:28,q:'Product-market fit means aligning the value proposition with the {} needs of target customers.',o:['underserved', 'imaginary'],a:1,why:'Strong alignment between the product’s value proposition and the underserved needs of target customers.'},
+{n:86,t:'sa',x:1,pts:4,s:4,q:'The #1 brand in the 2025 brand value table is {}.',acc:['apple'],show:'Apple',why:'Apple, US$470.9 billion.'},
+{n:87,t:'sa',x:1,pts:4,s:4,q:'The #2 brand in the 2025 brand value table is {}.',acc:['microsoft'],show:'Microsoft',why:'Microsoft, US$388.5 billion.'},
+{n:88,t:'sa',x:1,pts:4,s:4,q:'The brand ranked #7 in 2025, worth US$60.1 billion, is {}.',acc:['coca cola', 'coke', 'cocacola'],show:'Coca-Cola',why:'Coca-Cola is #7.'},
+{n:89,t:'sa',x:1,pts:4,s:2,q:'Branding is the process of shaping these {}.',acc:['perceptions', 'perception'],show:'perceptions',why:'A brand is the sum of how it is perceived.'},
+{n:90,t:'sa',x:1,pts:4,s:3,q:'Brands are essentially {}, yet they are extremely valuable business assets.',acc:['intangible'],show:'intangible',why:'Brands are intangible assets.'},
+{n:91,t:'sa',x:1,pts:4,s:6,q:'Whole Foods is a {} brand name.',acc:['descriptive'],show:'Descriptive',why:'Whole Foods is the descriptive type.'},
+{n:92,t:'sa',x:1,pts:4,s:6,q:'Dunkin’ Donuts is a {} brand name.',acc:['lexical'],show:'Lexical',why:'Dunkin’ Donuts is the lexical type.'},
+{n:93,t:'sa',x:1,pts:4,s:6,q:'Gucci is a {} brand name.',acc:['founder', 'founder name'],show:'Founder',why:'Gucci is the founder name type.'},
+{n:94,t:'sa',x:1,pts:4,s:6,q:'Amazon is a {} brand name.',acc:['metaphorical'],show:'Metaphorical',why:'Amazon is the metaphorical type.'},
+{n:95,t:'sa',x:1,pts:4,s:15,q:'Your logo is like the {} of your company.',acc:['soul'],show:'soul',why:'A logo is like the soul of your company.'},
+{n:96,t:'sa',x:1,pts:4,s:17,q:'Growth hacking: make {}-driven decisions.',acc:['data'],show:'data',why:'Speed, data-driven decisions, always improving.'},
+{n:97,t:'sa',x:1,pts:4,s:17,q:'Growth hacking: always be {}, not stuck in the status quo.',acc:['improving'],show:'improving',why:'Always be improving over the status quo.'},
+{n:98,t:'sa',x:1,pts:4,s:19,q:'On the adoption curve, the Early Majority are also called the {}.',acc:['pragmatists', 'pragmatist'],show:'Pragmatists',why:'Pragmatists are the Early Majority.'},
+{n:99,t:'sa',x:1,pts:4,s:19,q:'On the adoption curve, the Early Adopters are also called the {}.',acc:['visionaries', 'visionary'],show:'Visionaries',why:'Visionaries are the Early Adopters.'},
+{n:100,t:'sa',x:1,pts:4,s:21,q:'Generation Z has been shaped by the Great Recession, the rise of social media and the {} pandemic.',acc:['covid 19', 'covid', 'covid19'],show:'COVID-19',why:'Key events that shaped Gen Z.'}
+];
+var QB={};BANK.forEach(function(q){QB[q.n]=q});
+var ALL=BANK.map(function(q){return q.n});
+
+/* ---------- State ---------- */
+var S={view:'home',mode:'exam',scope:'sheet',big:0,list:ALL.slice(),idx:0,ans:{},chk:{},sid:'',name:'',t0:0,t1:0,filter:'all'};
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
+var blank=function(a){return a===undefined||a===null||String(a).trim()===''};
+var pad=function(n){return n<10?'0'+n:''+n};
+var timer=null;
+var hot=window.claude&&window.claude.hot;
+/* ---------- Day / night ---------- */
+var SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function effTheme(){
+  var t=document.documentElement.getAttribute('data-theme');
+  if(t==='dark'||t==='light')return t;
+  return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+function paintTheme(){
+  var dark=effTheme()==='dark',b=document.getElementById('theme');
+  b.innerHTML=dark?SUN+'<span>Day</span>':MOON+'<span>Night</span>';
+  b.setAttribute('aria-label',dark?'Switch to day mode':'Switch to night mode');
+}
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('ent-quiz-theme',t)}catch(x){}
+  paintTheme();
+}
+function initTheme(){
+  var t=null;try{t=localStorage.getItem('ent-quiz-theme')}catch(x){}
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+  paintTheme();
+  if(window.matchMedia)try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme)}catch(x){}
+}
+document.getElementById('theme').addEventListener('click',function(){setTheme(effTheme()==='dark'?'light':'dark')});
+initTheme();
+
+/* pure scoring: points earned for one question */
+function scoreQ(q,a){
+  if(blank(a))return 0;
+  if(q.t==='mc')return a===q.a?P(q):0;
+  return q.acc.indexOf(norm(a))>-1?P(q):0;
+}
+function P(q){return q.t==='mc'?3:(S.big===q.n?5:4)}
+function dn(n){return S.list.indexOf(n)+1}
+function cur(){return QB[S.list[S.idx]]}
+function locked(q){return S.mode==='practice'&&!!S.chk[q.n]}
+function fmt(ms){var s=Math.max(0,Math.floor(ms/1000));return pad(Math.floor(s/60))+':'+pad(s%60)}
+
+/* ---------- Views ---------- */
+function show(v){
+  S.view=v;
+  ['home','quiz','result'].forEach(function(id){$('#'+id).hidden=(id!==v)});
+  $('#chips').hidden=(v==='home');
+  $('#modeChip').textContent=S.mode==='exam'?'Exam':'Practice';
+  window.scrollTo(0,0);
+  tick();
+  if(hot&&hot.snapshot)hot.snapshot(function(){return{S:S}});
+}
+function tick(){
+  var end=S.view==='result'?S.t1:Date.now();
+  $('#clock').textContent=S.t0?fmt(end-S.t0):'00:00';
+}
+function startTimer(){clearInterval(timer);timer=setInterval(tick,1000)}
+
+function pickRandom(arr,k){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
+  return a.slice(0,k);
+}
+/* sheet = 25 choice + 6 short drawn from the 67 exam questions (100 points); bank = all 100 questions */
+function buildList(scope){
+  if(scope==='bank')return ALL.slice();
+  var core=BANK.filter(function(q){return !q.x}),num=function(a,b){return a-b};
+  var m=pickRandom(core.filter(function(q){return q.t==='mc'}).map(function(q){return q.n}),25).sort(num);
+  var t=pickRandom(core.filter(function(q){return q.t==='sa'}).map(function(q){return q.n}),6).sort(num);
+  return m.concat(t);
+}
+function begin(list,mode,scope){
+  S.mode=mode;S.scope=scope||'sheet';S.list=list;S.idx=0;S.ans={};S.chk={};S.t0=Date.now();S.t1=0;S.filter='all';S.big=0;
+  if(S.scope==='sheet'){for(var i=list.length-1;i>=0;i--){if(QB[list[i]].t==='sa'){S.big=list[i];break}}}
+  startTimer();show('quiz');renderQ();
+}
+
+/* ---------- Question view ---------- */
+function slotHTML(q){
+  var a=S.ans[q.n];
+  if(q.t==='mc')return '<span class="slot">( <b class="'+(a?'on':'')+'">'+(a||'&nbsp;')+'</b> )</span>';
+  return '<span class="slot sa">( <input id="sa" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer to question '+dn(q.n)+'" value="'+esc(a||'')+'"'+(locked(q)?' readonly':'')+'> )</span>';
+}
+function renderQ(){
+  var q=cur(),a=S.ans[q.n],lk=locked(q),isMc=q.t==='mc';
+  var h='<article class="card" id="card">';
+  h+='<div class="part">'+(isMc?'<mark>Part 1</mark> Multiple choice among 2 answers':'<mark>Part 2</mark> Short answer')+' <em>· '+P(q)+' points</em></div>';
+  h+='<div class="qno" aria-hidden="true">'+pad(dn(q.n))+'</div>';
+  h+='<p class="qtext"><span class="sr" style="position:absolute;left:-9999px">Question '+dn(q.n)+'. </span>'+esc(q.q).replace('{}',slotHTML(q))+'</p>';
+  if(isMc){
+    h+='<div class="opts2" role="group" aria-label="Choose 1 or 2">';
+    q.o.forEach(function(t,i){
+      var v=i+1,cls='opt';
+      if(lk){if(v===q.a)cls+=' right';else if(v===a)cls+=' wrong'}
+      else if(v===a)cls+=' sel';
+      var tag=lk?(v===q.a?'<span class="tag">Correct</span>':(v===a?'<span class="tag">Your answer</span>':'')):'';
+      h+='<button type="button" class="'+cls+'" data-v="'+v+'" aria-pressed="'+(v===a)+'"'+(lk?' disabled':'')+'><span class="n">'+v+')</span><span>'+esc(t)+'</span>'+tag+'</button>';
+    });
+    h+='</div>';
+  }else{
+    if(S.mode==='practice'&&!lk)h+='<button type="button" class="check" id="checkBtn">Check answer</button>';
+    else if(S.mode==='exam')h+='<p class="note">Type your answer inside the brackets. It is saved as you type.</p>';
+  }
+  if(lk){
+    var ok=scoreQ(q,a)>0;
+    var corr=isMc?(q.a+') '+q.o[q.a-1]):q.show;
+    h+='<div class="fb '+(ok?'':'bad')+'"><strong>'+(ok?'Correct':(blank(a)?'No answer':'Not quite'))+'</strong>'+(ok?'':'<p>Correct answer: <b>'+esc(corr)+'</b></p>')+'<p>'+esc(q.why)+'</p><span class="ref">'+(q.s?'Slide '+q.s:'Exam sheet')+'</span></div>';
+  }
+  var last=S.idx===S.list.length-1;
+  h+='<div class="nav"><button type="button" class="btn" id="prev"'+(S.idx===0?' disabled':'')+'>← Back</button><button type="button" class="btn solid" id="next">'+(last?'Finish':'Next →')+'</button></div>';
+  h+='</article>';
+  $('#qmount').innerHTML=h;
+  renderMap();
+}
+function qState(n){
+  var q=QB[n],a=S.ans[n];
+  if(S.mode==='practice'&&S.chk[n])return scoreQ(q,a)>0?'right':'wrong';
+  return blank(a)?'':'done';
+}
+function renderMap(){
+  var answered=S.list.filter(function(n){return !blank(S.ans[n])}).length,total=S.list.length;
+  $('#barI').style.width=(answered/total*100)+'%';
+  $('#barA').setAttribute('aria-valuemax',total);$('#barA').setAttribute('aria-valuenow',answered);
+  $('#barT').textContent='Question '+(S.idx+1)+' of '+total;
+  $('#barR').textContent=answered+' answered';
+  $('#mapSub').textContent=S.mode==='exam'?'Jump to any question. Answers stay editable until you submit.':'Answers lock once checked.';
+  $('#map').innerHTML=S.list.map(function(n,i){
+    return '<button type="button" data-i="'+i+'" class="'+qState(n)+'"'+(i===S.idx?' aria-current="step"':'')+' aria-label="Question '+(i+1)+'">'+(i+1)+'</button>';
+  }).join('');
+  $('#legend').innerHTML=S.mode==='exam'?'<span><i></i>Open</span><span><i class="d"></i>Answered</span>':'<span><i></i>Open</span><span><i class="d"></i>Answered</span><span style="color:var(--ok)"><i style="background:var(--tok);border-color:var(--ok)"></i>Right</span><span style="color:var(--bad)"><i style="background:var(--tbad);border-color:var(--bad)"></i>Wrong</span>';
+  $('#finishBtn').textContent=S.mode==='exam'?'Submit exam':'Finish and see score';
+  if(hot&&hot.snapshot)hot.snapshot(function(){return{S:S}});
+}
+function go(i){if(i<0||i>=S.list.length)return;S.idx=i;renderQ();}
+function pick(v){var q=cur();if(q.t!=='mc'||locked(q))return;S.ans[q.n]=v;if(S.mode==='practice')S.chk[q.n]=true;renderQ();}
+function checkSA(){var q=cur();if(blank(S.ans[q.n]))return;S.chk[q.n]=true;renderQ();}
+
+/* ---------- Confirm + finish ---------- */
+function askFinish(){
+  var open=S.list.filter(function(n){return blank(S.ans[n])}).length;
+  $('#mT').textContent=S.mode==='exam'?'Submit answers?':'Finish practice?';
+  $('#mP').textContent=open?open+' of '+S.list.length+' questions have no answer and score 0.':'All '+S.list.length+' questions are answered.';
+  $('#modal').hidden=false;$('#mYes').focus();
+}
+function finish(){
+  $('#modal').hidden=true;clearInterval(timer);S.t1=Date.now();show('result');renderResult();
+}
+
+/* ---------- Result ---------- */
+function rows(){
+  return S.list.map(function(n){var q=QB[n],a=S.ans[n],got=scoreQ(q,a);return{q:q,a:a,got:got,st:blank(a)?'skip':(got?'ok':'bad')}});
+}
+function aText(r){
+  if(blank(r.a))return 'No answer';
+  return r.q.t==='mc'?(r.a+') '+r.q.o[r.a-1]):r.a;
+}
+function renderResult(){
+  var R=rows(),sum=function(f){return R.filter(f).reduce(function(t,r){return t+r.got},0)},max=function(f){return R.filter(f).reduce(function(t,r){return t+P(r.q)},0)};
+  var tot=sum(function(){return true}),mx=max(function(){return true});
+  var pct=mx?tot/mx:0;
+  $('#scoreN').textContent=tot;$('#scoreM').textContent='/ '+mx;
+  $('#ringFg').style.setProperty('--off',(339.3*(1-pct)).toFixed(1));
+  var v=pct>=.9?['Exam ready','Almost nothing missed. One last skim of the slides below and you are set.']:pct>=.75?['Strong result','Solid grasp of the material. The slides listed below are worth a second look.']:pct>=.5?['Getting there','About half is in place. Go through the slides listed below, then retake.']:['Start with the slides','Read the slides listed below, then use practice mode to lock them in.'];
+  $('#verdict').textContent=v[0];$('#verdictP').textContent=v[1]+' Time: '+fmt(S.t1-S.t0)+'.';
+  var parts=[['Part 1 · Choice',function(r){return r.q.t==='mc'}],['Part 2 · Short',function(r){return r.q.t==='sa'}]];
+  $('#parts').innerHTML=parts.map(function(p){var m=max(p[1]);if(!m)return '';var g=sum(p[1]);return '<div><span>'+p[0]+'</span><span class="t"><i style="width:'+(g/m*100)+'%"></i></span><b>'+g+' / '+m+'</b></div>'}).join('');
+
+  /* answer sheet */
+  var mc=R.filter(function(r){return r.q.t==='mc'}),sa=R.filter(function(r){return r.q.t==='sa'});
+  var p='<div class="head">Final-term examination “Entrepreneurship”</div>';
+  p+='<div class="id"><span>ID ( <b>'+esc(S.sid||'—')+'</b> )</span><span>Name ( <b>'+esc((S.name||'—').toUpperCase())+'</b> )</span></div><hr>';
+  if(mc.length)p+='<ul class="sheetgrid">'+mc.map(function(r){return '<li class="'+(r.st==='skip'?'no':r.st)+'"><span class="q">'+dn(r.q.n)+'.</span>( <b>'+(blank(r.a)?'–':r.a)+'</b> )</li>'}).join('')+'</ul>';
+  if(sa.length)p+='<ul class="salist">'+sa.map(function(r){return '<li><span>'+dn(r.q.n)+'.</span>( <b class="'+(blank(r.a)?'no':'')+'">'+esc(blank(r.a)?'–':r.a)+'</b> ) <em class="'+(r.st==='ok'?'ok':'bad')+'">'+(r.st==='ok'?'✓ '+r.got+' pts':(r.st==='skip'?'blank':'✗ '+esc(r.q.show)))+'</em></li>'}).join('')+'</ul>';
+  $('#paper').innerHTML=p;
+
+  /* slides to revisit */
+  var sl=[];R.forEach(function(r){if(r.st!=='ok'&&r.q.s&&sl.indexOf(r.q.s)<0)sl.push(r.q.s)});sl.sort(function(a,b){return a-b});
+  $('#revisitWrap').innerHTML=sl.length?'<h2 class="sec"><u>Slides to revisit</u></h2><div class="revisit">'+sl.map(function(s){return '<span class="ref" style="font-size:18px;padding:2px 14px">Slide '+s+'</span>'}).join('')+'</div>':'';
+  var missed=R.filter(function(r){return r.st!=='ok'});
+  $('#missed').hidden=!missed.length;$('#missed').textContent='Practice '+missed.length+' missed';
+  renderReview();
+}
+function renderReview(){
+  var R=rows();
+  var fl=[['all','All'],['bad','Wrong'],['skip','Blank'],['ok','Right']];
+  var cnt=function(k){return k==='all'?R.length:R.filter(function(r){return r.st===k}).length};
+  $('#filters').innerHTML=fl.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+' '+cnt(f[0])+'</button>'}).join('');
+  var vis=R.filter(function(r){return S.filter==='all'||r.st===S.filter});
+  $('#revCount').textContent=vis.length+' shown';
+  $('#review').innerHTML=vis.map(function(r){
+    var q=r.q,label=r.st==='ok'?'Right':(r.st==='bad'?'Wrong':'Blank');
+    var corr=q.t==='mc'?(q.a+') '+q.o[q.a-1]):q.show;
+    return '<details class="rv"><summary><span class="no">'+pad(dn(q.n))+'</span><span class="st '+r.st+'">'+label+' · '+r.got+'/'+P(q)+'</span><span class="qt">'+esc(q.q).replace('{}','( … )')+'</span></summary><div class="body"><dl><dt>Your answer</dt><dd>'+esc(aText(r))+'</dd><dt>Correct</dt><dd><b>'+esc(corr)+'</b></dd><dt>Why</dt><dd>'+esc(q.why)+'</dd></dl><span class="ref">'+(q.s?'Slide '+q.s:'Exam sheet')+'</span></div></details>';
+  }).join('')||'<p class="note">Nothing in this group.</p>';
+}
+function sheetText(){
+  var R=rows(),t='FINAL-TERM EXAMINATION "ENTREPRENEURSHIP"\nID ( '+(S.sid||'')+' )\nNAME ( '+(S.name||'').toUpperCase()+' )\n\n';
+  R.forEach(function(r){t+=dn(r.q.n)+'. ( '+(blank(r.a)?'':r.a)+' )\n'});
+  return t;
+}
+
+/* ---------- Events ---------- */
+$('#sid').addEventListener('input',function(e){S.sid=e.target.value.replace(/[^0-9]/g,'');e.target.value=S.sid});
+$('#sname').addEventListener('input',function(e){e.target.value=e.target.value.toUpperCase();S.name=e.target.value});
+$('#startForm').addEventListener('submit',function(e){e.preventDefault();var m=document.querySelector('input[name=mode]:checked').value,sc=document.querySelector('input[name=scope]:checked').value;begin(buildList(sc),m,sc)});
+$('#qmount').addEventListener('click',function(e){
+  var o=e.target.closest('.opt');if(o){pick(+o.dataset.v);return}
+  if(e.target.id==='prev')go(S.idx-1);
+  else if(e.target.id==='next'){S.idx===S.list.length-1?askFinish():go(S.idx+1)}
+  else if(e.target.id==='checkBtn')checkSA();
+});
+$('#qmount').addEventListener('input',function(e){
+  if(e.target.id!=='sa')return;
+  S.ans[cur().n]=e.target.value;renderMap();
+});
+$('#qmount').addEventListener('keydown',function(e){
+  if(e.target.id==='sa'&&e.key==='Enter'){e.preventDefault();if(S.mode==='practice'&&!locked(cur()))checkSA();else $('#next').click()}
+});
+$('#map').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#finishBtn').addEventListener('click',askFinish);
+$('#mYes').addEventListener('click',finish);
+$('#mNo').addEventListener('click',function(){$('#modal').hidden=true});
+$('#filters').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.filter=b.dataset.f;renderReview()}});
+$('#again').addEventListener('click',function(){var sc=S.scope==='bank'?'bank':'sheet';begin(buildList(sc),S.mode,sc)});
+$('#missed').addEventListener('click',function(){begin(rows().filter(function(r){return r.st!=='ok'}).map(function(r){return r.q.n}),'practice','missed')});
+$('#homeBtn').addEventListener('click',function(){show('home')});
+$('#copy').addEventListener('click',function(){
+  var b=$('#copy');
+  try{navigator.clipboard.writeText(sheetText()).then(function(){b.textContent='Copied'},function(){b.textContent='Copy blocked here'})}catch(x){b.textContent='Copy blocked here'}
+  setTimeout(function(){b.textContent='Copy answer sheet'},1800);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('#modal').hidden){$('#modal').hidden=true;return}
+  if(S.view!=='quiz'||!$('#modal').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  var tag=(e.target.tagName||'').toLowerCase();if(tag==='input')return;
+  if(e.key==='1'||e.key==='2'){pick(+e.key)}
+  else if(e.key==='ArrowRight'&&S.idx<S.list.length-1)go(S.idx+1);
+  else if(e.key==='ArrowLeft')go(S.idx-1);
+});
+
+/* ---------- Boot ---------- */
+function start(d){
+  if(d&&d.S){Object.keys(d.S).forEach(function(k){S[k]=d.S[k]});}
+  $('#sid').value=S.sid||'';$('#sname').value=S.name||'';
+  var r=document.querySelector('input[name=mode][value='+S.mode+']');if(r)r.checked=true;
+  var r2=document.querySelector('input[name=scope][value='+(S.scope==='bank'?'bank':'sheet')+']');if(r2)r2.checked=true;
+  if(S.view==='quiz'&&S.list.length){startTimer();show('quiz');renderQ()}
+  else if(S.view==='result'&&S.t1){show('result');renderResult()}
+  else show('home');
+}
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+</script>
+</body>
+</html>
