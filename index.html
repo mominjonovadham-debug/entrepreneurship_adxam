@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrepreneurship final quiz</title>
-<meta name="claude:search" content="A study quiz for an Entrepreneurship final exam covering branding, brand names, growth hacking, the product adoption curve and marketing trends. It mirrors an exam sheet: 25 two-answer multiple choice questions and 6 fill-in short answers, scored out of 100. Choose exam mode or practice mode with instant feedback and slide references. Styled like a printed exam paper with a lime frame, yellow highlighter and bracketed answer blanks.">
+<meta name="claude:search" content="A study quiz for an Entrepreneurship final exam covering branding, brand names, growth hacking, the product adoption curve and marketing trends. It mirrors an exam sheet: 35 two-answer multiple choice questions and 32 fill-in short answers, scored out of 100. Choose exam mode or practice mode with instant feedback and slide references. Styled like a printed exam paper with a lime frame, yellow highlighter and bracketed answer blanks.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -51,7 +51,7 @@ mark{background:var(--mark);color:var(--on-mark);padding:0 .2em}
 </style>
 <header class="top">
   <div><span class="brand"><i>(</i> Entrepreneurship <i>)</i></span><span class="sub">Final-term examination</span></div>
-  <div class="chips"><span class="chips" id="chips" hidden><span class="chip mode" id="modeChip"></span><span class="chip" id="clock" aria-label="Elapsed time">00:00</span></span><button type="button" class="chip tbtn" id="theme"></button></div>
+  <div class="chips"><span class="chips" id="chips" hidden><span class="chip mode" id="modeChip"></span><span class="chip" id="clock" aria-label="Elapsed time">00:00</span></span><button type="button" class="chip tbtn" id="codeBtn" aria-label="View source code">&lt;/&gt; Code</button><button type="button" class="chip tbtn" id="theme"></button></div>
 </header>
 
 <!-- HOME -->
@@ -78,6 +78,7 @@ h1{font:800 clamp(38px,7.2vw,72px)/.9 var(--display);text-transform:uppercase;le
 .fld input{flex:1;min-width:0;width:100%;border:0;border-bottom:2px dotted var(--ink);background:transparent;padding:2px 4px;font:600 22px var(--display);letter-spacing:.03em;border-radius:0}
 .fld input::placeholder{color:#9AA088;font-weight:500}
 .hint{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.fld .val{flex:1;min-width:0;border-bottom:2px dotted var(--ink);padding:2px 4px;font:600 22px var(--display);letter-spacing:.03em;background:var(--mark);color:var(--on-mark)}
 .lg{font:700 16px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--lime-d);padding:0;margin:0 0 8px}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .modes label{display:block;border:2px solid var(--ink);padding:14px 16px;cursor:pointer;background:var(--paper);transition:transform .15s}
@@ -112,30 +113,22 @@ h1{font:800 clamp(38px,7.2vw,72px)/.9 var(--display);text-transform:uppercase;le
   </section>
 
   <div class="rows rise">
-    <div><mark>1–25</mark> <u>Multiple choice among 2 answers</u> <span>(3×25 = 75 points)</span></div>
-    <div><mark>26–31</mark> <u>Short answers</u> <span>(4×5, 5×1 = 25 points)</span></div>
+    <div><mark>1–35</mark> <u>Multiple choice among 2 answers</u> <span>(75 points)</span></div>
+    <div><mark>36–67</mark> <u>Short answers</u> <span>(25 points)</span></div>
   </div>
 
   <form class="sheet rise" id="startForm" autocomplete="off">
     <h2>Final-term examination “Entrepreneurship”</h2>
     <div class="idrow">
-      <div class="fld"><label for="sid">ID</label><span class="br">(</span><input id="sid" inputmode="numeric" maxlength="14" placeholder="202612345"><span class="br">)</span></div>
-      <div class="fld"><label for="sname">Name</label><span class="br">(</span><input id="sname" maxlength="40" placeholder="SURNAME NAME" style="text-transform:uppercase"><span class="br">)</span></div>
+      <div class="fld"><span>ID</span><span class="br">(</span><span class="val">hus hus</span><span class="br">)</span></div>
+      <div class="fld"><span>Name</span><span class="br">(</span><span class="val">ESCANORARRRR</span><span class="br">)</span></div>
     </div>
-    <p class="hint">Optional. Your name appears on the answer sheet in capital letters / print form.</p>
     <hr class="cut">
-    <fieldset style="border:0;padding:0;margin:0 0 14px">
-      <legend class="lg">Questions</legend>
-      <div class="modes">
-        <label><input type="radio" name="scope" value="sheet" checked><b>Exam sheet</b><span>25 choice + 6 short, drawn at random from the 67 exam questions. 100 points.</span></label>
-        <label><input type="radio" name="scope" value="bank"><b>Full bank · 100</b><span>All 67 exam questions plus 33 extra practice questions.</span></label>
-      </div>
-    </fieldset>
     <fieldset style="border:0;padding:0;margin:0">
       <legend class="lg">Mode</legend>
       <div class="modes">
-        <label><input type="radio" name="mode" value="exam" checked><b>Exam mode</b><span>No feedback while you answer. Score, answer sheet and review at the end.</span></label>
-        <label><input type="radio" name="mode" value="practice"><b>Practice mode</b><span>Check each answer right away, with the slide to revisit.</span></label>
+        <label><input type="radio" name="mode" value="exam" checked><b>Exam mode</b><span>The 67 exam questions in order: 35 choice, 32 short. No feedback until you submit. 100 points.</span></label>
+        <label><input type="radio" name="mode" value="practice"><b>Practice mode</b><span>Full bank of 100 questions. Check each answer right away, with the slide to revisit.</span></label>
       </div>
     </fieldset>
     <button class="go" type="submit" id="startBtn">Start <span aria-hidden="true">→</span></button>
@@ -294,6 +287,22 @@ h1{font:800 clamp(38px,7.2vw,72px)/.9 var(--display);text-transform:uppercase;le
   <div id="review"></div>
 </main>
 
+<!-- source code viewer -->
+<style>
+.code{position:fixed;inset:0;z-index:90;background:var(--scrim);display:grid;place-items:center;padding:16px}
+.code .box{background:var(--panel);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--lime);width:min(980px,100%);height:min(86vh,900px);display:flex;flex-direction:column;padding:16px;gap:12px}
+.code .bar2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code h3{font:800 28px/1 var(--display);text-transform:uppercase;margin:0;margin-right:auto}
+.code small{color:var(--mute);font-size:14px}
+.code textarea{flex:1;width:100%;resize:none;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px;white-space:pre;overflow:auto;tab-size:2}
+</style>
+<div class="code" id="codePanel" hidden role="dialog" aria-modal="true" aria-labelledby="codeT">
+  <div class="box">
+    <div class="bar2"><h3 id="codeT">Source code</h3><small id="codeInfo"></small><button class="btn solid" id="codeCopy" type="button">Copy code</button><button class="btn" id="codeClose" type="button">Close</button></div>
+    <textarea id="codeText" readonly spellcheck="false" aria-label="Page source code"></textarea>
+  </div>
+</div>
+
 <!-- confirm -->
 <style>
 .modal{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:20px;z-index:80}
@@ -418,7 +427,7 @@ var QB={};BANK.forEach(function(q){QB[q.n]=q});
 var ALL=BANK.map(function(q){return q.n});
 
 /* ---------- State ---------- */
-var S={view:'home',mode:'exam',scope:'sheet',big:0,list:ALL.slice(),idx:0,ans:{},chk:{},sid:'',name:'',t0:0,t1:0,filter:'all'};
+var S={view:'home',mode:'exam',scope:'sheet',big:0,list:ALL.slice(),idx:0,ans:{},chk:{},sid:'hus hus',name:'escanorarrrr',t0:0,t1:0,filter:'all'};
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var norm=function(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
@@ -459,7 +468,11 @@ function scoreQ(q,a){
   if(q.t==='mc')return a===q.a?P(q):0;
   return q.acc.indexOf(norm(a))>-1?P(q):0;
 }
-function P(q){return q.t==='mc'?3:(S.big===q.n?5:4)}
+function P(q){
+  if(S.scope==='sheet')return q.t==='mc'?75/35:25/32;
+  return q.t==='mc'?3:4;
+}
+function f1(x){return String(Math.round(x*10)/10)}
 function dn(n){return S.list.indexOf(n)+1}
 function cur(){return QB[S.list[S.idx]]}
 function locked(q){return S.mode==='practice'&&!!S.chk[q.n]}
@@ -486,17 +499,13 @@ function pickRandom(arr,k){
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
   return a.slice(0,k);
 }
-/* sheet = 25 choice + 6 short drawn from the 67 exam questions (100 points); bank = all 100 questions */
+/* sheet = the 67 exam questions (35 choice + 32 short, 100 points); bank = all 100 questions */
 function buildList(scope){
   if(scope==='bank')return ALL.slice();
-  var core=BANK.filter(function(q){return !q.x}),num=function(a,b){return a-b};
-  var m=pickRandom(core.filter(function(q){return q.t==='mc'}).map(function(q){return q.n}),25).sort(num);
-  var t=pickRandom(core.filter(function(q){return q.t==='sa'}).map(function(q){return q.n}),6).sort(num);
-  return m.concat(t);
+  return BANK.filter(function(q){return !q.x}).map(function(q){return q.n});
 }
 function begin(list,mode,scope){
-  S.mode=mode;S.scope=scope||'sheet';S.list=list;S.idx=0;S.ans={};S.chk={};S.t0=Date.now();S.t1=0;S.filter='all';S.big=0;
-  if(S.scope==='sheet'){for(var i=list.length-1;i>=0;i--){if(QB[list[i]].t==='sa'){S.big=list[i];break}}}
+  S.mode=mode;S.scope=scope||'sheet';S.list=list;S.idx=0;S.ans={};S.chk={};S.t0=Date.now();S.t1=0;S.filter='all';
   startTimer();show('quiz');renderQ();
 }
 
@@ -509,7 +518,7 @@ function slotHTML(q){
 function renderQ(){
   var q=cur(),a=S.ans[q.n],lk=locked(q),isMc=q.t==='mc';
   var h='<article class="card" id="card">';
-  h+='<div class="part">'+(isMc?'<mark>Part 1</mark> Multiple choice among 2 answers':'<mark>Part 2</mark> Short answer')+' <em>· '+P(q)+' points</em></div>';
+  h+='<div class="part">'+(isMc?'<mark>Part 1</mark> Multiple choice among 2 answers':'<mark>Part 2</mark> Short answer')+' <em>· '+f1(P(q))+' points</em></div>';
   h+='<div class="qno" aria-hidden="true">'+pad(dn(q.n))+'</div>';
   h+='<p class="qtext"><span class="sr" style="position:absolute;left:-9999px">Question '+dn(q.n)+'. </span>'+esc(q.q).replace('{}',slotHTML(q))+'</p>';
   if(isMc){
@@ -583,19 +592,19 @@ function renderResult(){
   var R=rows(),sum=function(f){return R.filter(f).reduce(function(t,r){return t+r.got},0)},max=function(f){return R.filter(f).reduce(function(t,r){return t+P(r.q)},0)};
   var tot=sum(function(){return true}),mx=max(function(){return true});
   var pct=mx?tot/mx:0;
-  $('#scoreN').textContent=tot;$('#scoreM').textContent='/ '+mx;
+  $('#scoreN').textContent=f1(tot);$('#scoreM').textContent='/ '+f1(mx);
   $('#ringFg').style.setProperty('--off',(339.3*(1-pct)).toFixed(1));
   var v=pct>=.9?['Exam ready','Almost nothing missed. One last skim of the slides below and you are set.']:pct>=.75?['Strong result','Solid grasp of the material. The slides listed below are worth a second look.']:pct>=.5?['Getting there','About half is in place. Go through the slides listed below, then retake.']:['Start with the slides','Read the slides listed below, then use practice mode to lock them in.'];
   $('#verdict').textContent=v[0];$('#verdictP').textContent=v[1]+' Time: '+fmt(S.t1-S.t0)+'.';
   var parts=[['Part 1 · Choice',function(r){return r.q.t==='mc'}],['Part 2 · Short',function(r){return r.q.t==='sa'}]];
-  $('#parts').innerHTML=parts.map(function(p){var m=max(p[1]);if(!m)return '';var g=sum(p[1]);return '<div><span>'+p[0]+'</span><span class="t"><i style="width:'+(g/m*100)+'%"></i></span><b>'+g+' / '+m+'</b></div>'}).join('');
+  $('#parts').innerHTML=parts.map(function(p){var m=max(p[1]);if(!m)return '';var g=sum(p[1]);return '<div><span>'+p[0]+'</span><span class="t"><i style="width:'+(g/m*100)+'%"></i></span><b>'+f1(g)+' / '+f1(m)+'</b></div>'}).join('');
 
   /* answer sheet */
   var mc=R.filter(function(r){return r.q.t==='mc'}),sa=R.filter(function(r){return r.q.t==='sa'});
   var p='<div class="head">Final-term examination “Entrepreneurship”</div>';
   p+='<div class="id"><span>ID ( <b>'+esc(S.sid||'—')+'</b> )</span><span>Name ( <b>'+esc((S.name||'—').toUpperCase())+'</b> )</span></div><hr>';
   if(mc.length)p+='<ul class="sheetgrid">'+mc.map(function(r){return '<li class="'+(r.st==='skip'?'no':r.st)+'"><span class="q">'+dn(r.q.n)+'.</span>( <b>'+(blank(r.a)?'–':r.a)+'</b> )</li>'}).join('')+'</ul>';
-  if(sa.length)p+='<ul class="salist">'+sa.map(function(r){return '<li><span>'+dn(r.q.n)+'.</span>( <b class="'+(blank(r.a)?'no':'')+'">'+esc(blank(r.a)?'–':r.a)+'</b> ) <em class="'+(r.st==='ok'?'ok':'bad')+'">'+(r.st==='ok'?'✓ '+r.got+' pts':(r.st==='skip'?'blank':'✗ '+esc(r.q.show)))+'</em></li>'}).join('')+'</ul>';
+  if(sa.length)p+='<ul class="salist">'+sa.map(function(r){return '<li><span>'+dn(r.q.n)+'.</span>( <b class="'+(blank(r.a)?'no':'')+'">'+esc(blank(r.a)?'–':r.a)+'</b> ) <em class="'+(r.st==='ok'?'ok':'bad')+'">'+(r.st==='ok'?'✓ '+f1(r.got)+' pts':(r.st==='skip'?'blank':'✗ '+esc(r.q.show)))+'</em></li>'}).join('')+'</ul>';
   $('#paper').innerHTML=p;
 
   /* slides to revisit */
@@ -615,7 +624,7 @@ function renderReview(){
   $('#review').innerHTML=vis.map(function(r){
     var q=r.q,label=r.st==='ok'?'Right':(r.st==='bad'?'Wrong':'Blank');
     var corr=q.t==='mc'?(q.a+') '+q.o[q.a-1]):q.show;
-    return '<details class="rv"><summary><span class="no">'+pad(dn(q.n))+'</span><span class="st '+r.st+'">'+label+' · '+r.got+'/'+P(q)+'</span><span class="qt">'+esc(q.q).replace('{}','( … )')+'</span></summary><div class="body"><dl><dt>Your answer</dt><dd>'+esc(aText(r))+'</dd><dt>Correct</dt><dd><b>'+esc(corr)+'</b></dd><dt>Why</dt><dd>'+esc(q.why)+'</dd></dl><span class="ref">'+(q.s?'Slide '+q.s:'Exam sheet')+'</span></div></details>';
+    return '<details class="rv"><summary><span class="no">'+pad(dn(q.n))+'</span><span class="st '+r.st+'">'+label+' · '+f1(r.got)+'/'+f1(P(q))+'</span><span class="qt">'+esc(q.q).replace('{}','( … )')+'</span></summary><div class="body"><dl><dt>Your answer</dt><dd>'+esc(aText(r))+'</dd><dt>Correct</dt><dd><b>'+esc(corr)+'</b></dd><dt>Why</dt><dd>'+esc(q.why)+'</dd></dl><span class="ref">'+(q.s?'Slide '+q.s:'Exam sheet')+'</span></div></details>';
   }).join('')||'<p class="note">Nothing in this group.</p>';
 }
 function sheetText(){
@@ -625,9 +634,7 @@ function sheetText(){
 }
 
 /* ---------- Events ---------- */
-$('#sid').addEventListener('input',function(e){S.sid=e.target.value.replace(/[^0-9]/g,'');e.target.value=S.sid});
-$('#sname').addEventListener('input',function(e){e.target.value=e.target.value.toUpperCase();S.name=e.target.value});
-$('#startForm').addEventListener('submit',function(e){e.preventDefault();var m=document.querySelector('input[name=mode]:checked').value,sc=document.querySelector('input[name=scope]:checked').value;begin(buildList(sc),m,sc)});
+$('#startForm').addEventListener('submit',function(e){e.preventDefault();var m=document.querySelector('input[name=mode]:checked').value,sc=m==='exam'?'sheet':'bank';begin(buildList(sc),m,sc)});
 $('#qmount').addEventListener('click',function(e){
   var o=e.target.closest('.opt');if(o){pick(+o.dataset.v);return}
   if(e.target.id==='prev')go(S.idx-1);
@@ -646,7 +653,7 @@ $('#finishBtn').addEventListener('click',askFinish);
 $('#mYes').addEventListener('click',finish);
 $('#mNo').addEventListener('click',function(){$('#modal').hidden=true});
 $('#filters').addEventListener('click',function(e){var b=e.target.closest('button');if(b){S.filter=b.dataset.f;renderReview()}});
-$('#again').addEventListener('click',function(){var sc=S.scope==='bank'?'bank':'sheet';begin(buildList(sc),S.mode,sc)});
+$('#again').addEventListener('click',function(){var sc=S.mode==='exam'?'sheet':'bank';begin(buildList(sc),S.mode,sc)});
 $('#missed').addEventListener('click',function(){begin(rows().filter(function(r){return r.st!=='ok'}).map(function(r){return r.q.n}),'practice','missed')});
 $('#homeBtn').addEventListener('click',function(){show('home')});
 $('#copy').addEventListener('click',function(){
@@ -663,12 +670,29 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='ArrowLeft')go(S.idx-1);
 });
 
+/* ---------- Source viewer ---------- */
+function loadSource(){
+  var ta=$('#codeText');
+  if(ta.value)return;
+  ta.value='Loading…';
+  var done=function(t,note){ta.value=t;$('#codeInfo').textContent=t.split('\n').length+' lines'+(note||'')};
+  var fallback=function(){done('<!DOCTYPE html>\n'+document.documentElement.outerHTML,' · copied from the live page')};
+  try{fetch(location.href.split('#')[0]).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(t.indexOf('<html')<0)throw 0;done(t)}).catch(fallback)}catch(x){fallback()}
+}
+$('#codeBtn').addEventListener('click',function(){$('#codePanel').hidden=false;loadSource();$('#codeText').focus()});
+$('#codeClose').addEventListener('click',function(){$('#codePanel').hidden=true});
+$('#codeCopy').addEventListener('click',function(){
+  var b=$('#codeCopy'),ta=$('#codeText'),ok=function(){b.textContent='Copied'},bad=function(){ta.focus();ta.select();b.textContent='Press Ctrl+C'};
+  setTimeout(function(){b.textContent='Copy code'},2000);
+  try{navigator.clipboard.writeText(ta.value).then(ok,function(){ta.select();try{document.execCommand('copy')?ok():bad()}catch(x){bad()}})}catch(x){ta.select();try{document.execCommand('copy')?ok():bad()}catch(y){bad()}}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#codePanel').hidden)$('#codePanel').hidden=true});
+
 /* ---------- Boot ---------- */
 function start(d){
   if(d&&d.S){Object.keys(d.S).forEach(function(k){S[k]=d.S[k]});}
-  $('#sid').value=S.sid||'';$('#sname').value=S.name||'';
+  S.sid='hus hus';S.name='escanorarrrr';
   var r=document.querySelector('input[name=mode][value='+S.mode+']');if(r)r.checked=true;
-  var r2=document.querySelector('input[name=scope][value='+(S.scope==='bank'?'bank':'sheet')+']');if(r2)r2.checked=true;
   if(S.view==='quiz'&&S.list.length){startTimer();show('quiz');renderQ()}
   else if(S.view==='result'&&S.t1){show('result');renderResult()}
   else show('home');
